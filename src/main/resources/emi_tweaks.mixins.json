@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "github.jodevnull.emitweaks.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "emi_tweaks.refmap.json",
+  "mixins": [
+    "emi.MixinEmiApi",
+    "emi.MixinEmiPersistentData",
+    "emi.MixinEmiPort",
+    "emi.MixinEmiScreenManager",
+    "emi.MixinEmiSidebars",
+    "emi.MixinEmiSidebarType",
+    "emi.MixinScreenSpace"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
