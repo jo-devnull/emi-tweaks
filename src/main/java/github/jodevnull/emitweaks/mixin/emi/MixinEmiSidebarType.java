@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-@Mixin(SidebarType.class)
+@Mixin(value = SidebarType.class, remap = false)
 public abstract class MixinEmiSidebarType
 {
     @Shadow

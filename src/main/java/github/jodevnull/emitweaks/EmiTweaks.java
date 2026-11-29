@@ -19,7 +19,5 @@ public class EmiTweaks
         modEventBus.addListener(this::commonSetup);
     }
 
-    private void commonSetup(final FMLCommonSetupEvent event) {
-        LOGGER.info("Common setup");
-    }
+    private void commonSetup(final FMLCommonSetupEvent event) {}
 }

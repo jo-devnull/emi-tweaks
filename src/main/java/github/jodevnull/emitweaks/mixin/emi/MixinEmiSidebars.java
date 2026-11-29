@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.List;
 
-@Mixin(EmiSidebars.class)
+@Mixin(value = EmiSidebars.class, remap = false)
 public class MixinEmiSidebars
 {
     @WrapMethod(method = "getStacks")

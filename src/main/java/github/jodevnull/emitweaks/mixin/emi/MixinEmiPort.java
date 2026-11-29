@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(EmiPort.class)
+@Mixin(value = EmiPort.class, remap = false)
 public class MixinEmiPort
 {
     @Inject(at = @At("RETURN"), method = "id(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;", cancellable = true, remap = false)

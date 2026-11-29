@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static dev.emi.emi.api.EmiApi.getRecipeManager;
 
-@Mixin(EmiApi.class)
+@Mixin(value = EmiApi.class, remap = false)
 public class MixinEmiApi
 {
     @Inject(method = "displayRecipes", at = @At("HEAD"), remap = false, cancellable = true)
