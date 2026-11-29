@@ -6,20 +6,24 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.stack.TagEmiIngredient;
 import dev.emi.emi.api.stack.serializer.EmiIngredientSerializer;
+import dev.emi.emi.stack.serializer.TagEmiIngredientSerializer;
 import net.minecraft.util.GsonHelper;
 
 import java.util.List;
 
 public class EmiCategories
 {
+    private static final TagEmiIngredientSerializer SERIALIZER = new TagEmiIngredientSerializer();
+
     public static final List<EmiCategory> categories = Lists.newArrayList();
 
     public static JsonArray save() {
         JsonArray arr = new JsonArray();
 
         for (EmiCategory cat : categories) {
-            JsonElement stack = EmiIngredientSerializer.getSerialized(cat.getStack());
+            JsonElement stack = SERIALIZER.serialize((TagEmiIngredient) cat.getStack());
 
             if (stack != null) {
                 JsonObject obj = new JsonObject();
@@ -39,7 +43,7 @@ public class EmiCategories
                 JsonObject json = el.getAsJsonObject();
 
                 if (GsonHelper.isValidNode(json, "stack")) {
-                    EmiIngredient ingredient = EmiIngredientSerializer.getDeserialized(json.get("stack"));
+                    EmiIngredient ingredient = SERIALIZER.deserialize(json.get("stack"));
 
                     if (ingredient.isEmpty())
                         continue;
