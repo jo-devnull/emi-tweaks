@@ -22,14 +22,14 @@ public class MixinEmiApi
     @Inject(method = "displayRecipes", at = @At("HEAD"), remap = false, cancellable = true)
     private static void displayRecipes(EmiIngredient stack, CallbackInfo ci) {
         if (stack instanceof EmiCategory cat) {
-            if (cat.getStack() instanceof TagEmiIngredient tag) {
-                for(EmiRecipe recipe : getRecipeManager().getRecipes(VanillaPlugin.TAG)) {
-                    if (recipe instanceof EmiTagRecipe tr && tr.key.equals(tag.key)) {
-                        final ResourceLocation tagLoc = tag.key.location();
-                        final String searchText = "#" + tagLoc.getNamespace() + ":" + tagLoc.getPath();
-                        EmiScreenManager.search.setValue(searchText);
-                        ci.cancel();
-                    }
+            final var tag = cat.getStack();
+
+            for(EmiRecipe recipe : getRecipeManager().getRecipes(VanillaPlugin.TAG)) {
+                if (recipe instanceof EmiTagRecipe tr && tr.key.equals(tag.key)) {
+                    final ResourceLocation tagLoc = tag.key.location();
+                    final String searchText = "#" + tagLoc.getNamespace() + ":" + tagLoc.getPath();
+                    EmiScreenManager.search.setValue(searchText);
+                    ci.cancel();
                 }
             }
         }
